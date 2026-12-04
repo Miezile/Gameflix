@@ -25,3 +25,19 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t gameflix-backend .
+
+      - name: Generate CycloneDX SBOM with Syft
+        uses: anchore/sbom-action@v0
+        with:
+          image: gameflix-backend:latest
+          format: cyclonedx-json
+          output-file: gameflix-sbom.cdx.json
+
+      - name: Scan SBOM for CRITICAL vulnerabilities (Trivy Gate)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'sbom'
+          scan-ref: 'gameflix-sbom.cdx.json'
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL'
