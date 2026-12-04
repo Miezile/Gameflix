@@ -11,8 +11,6 @@
         <relativePath/>
     </parent>
 
-
-
     <groupId>com.gameflix</groupId>
     <artifactId>Gameflix</artifactId>
     <version>0.0.1-SNAPSHOT</version>
